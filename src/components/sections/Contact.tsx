@@ -8,9 +8,9 @@ import { toast } from "sonner";
 
 const contacts = [
   { icon: Mail, label: "Email", value: "alex@example.com", href: "mailto:alex@example.com" },
-  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/alexj", href: "#" },
-  { icon: Github, label: "GitHub", value: "github.com/alexj", href: "#" },
-  { icon: Twitter, label: "Twitter", value: "@alexjohnson", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/vishal-kumar-123b09276", href: "https://www.linkedin.com/in/vishal-kumar-123b09276/" },
+  { icon: Github, label: "GitHub", value: "github.com/visucs", href: "https://github.com/visucs" },
+  { icon: Twitter, label: "X (Twitter)", value: "@visu9294", href: "https://x.com/visu9294" },
 ];
 
 const Contact = () => {
