@@ -1,0 +1,110 @@
+import { motion } from "framer-motion";
+import { Briefcase, Rocket, Users } from "lucide-react";
+
+const stats = [
+  { icon: Briefcase, label: "Years Experience", value: "2+" },
+  { icon: Rocket, label: "Projects Built", value: "20+" },
+  { icon: Users, label: "Happy Clients", value: "10+" },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
+
+const About = () => {
+  return (
+    <section id="about" className="relative py-28 md:py-36">
+      <div className="container">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeUp}
+          className="mb-14 max-w-2xl"
+        >
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">About</p>
+          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+            Crafting digital products with <span className="text-gradient">obsessive detail</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          {/* Profile image with glowing ring */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto aspect-square w-full max-w-md"
+          >
+            <div className="absolute -inset-6 rounded-full bg-gradient-primary opacity-30 blur-3xl animate-pulse-glow" />
+            <div className="absolute inset-0 rounded-full border border-primary/40 glow-ring" />
+            <div className="absolute inset-3 overflow-hidden rounded-full glass-strong">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/30 via-secondary/20 to-background">
+                <span className="font-display text-8xl font-bold text-gradient-primary">AJ</span>
+              </div>
+            </div>
+            {/* Floating tag */}
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-6 -right-2 glass-strong rounded-full px-4 py-2 text-xs font-medium shadow-card"
+            >
+              <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary shadow-glow" />
+              Open to work
+            </motion.div>
+          </motion.div>
+
+          {/* Bio */}
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeUp}
+          >
+            <h3 className="font-display text-2xl font-semibold sm:text-3xl">
+              Hey — I'm Alex, a full-stack developer based on the web.
+            </h3>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              I specialise in building performant, beautifully animated products end-to-end. From shaping
+              ideas with founders to shipping production-grade React frontends and Node.js APIs, I care
+              about the details that make software feel inevitable.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              When I'm not coding, you'll find me exploring design systems, contributing to open source,
+              and chasing that perfect cup of coffee.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Stats */}
+        <div className="mt-16 grid gap-5 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden rounded-2xl glass-strong p-6 transition-smooth hover:shadow-card-hover"
+            >
+              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-primary opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30" />
+              <div className="relative flex items-start justify-between">
+                <div>
+                  <div className="font-display text-4xl font-bold text-gradient-primary">{s.value}</div>
+                  <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+                </div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                  <s.icon className="h-5 w-5 text-primary" />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
