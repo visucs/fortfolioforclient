@@ -1,71 +1,31 @@
+# Update Social Media Links
 
-# Alex Johnson — Premium Developer Portfolio
+Update the GitHub, LinkedIn, and X (Twitter) links throughout the portfolio to reflect the new user information.
 
-A dark, award-worthy single-page portfolio with glassmorphism, smooth scroll, and rich motion. Built with React + Vite + Tailwind + Framer Motion + Lucide.
+## Changes Required
 
-## Design System
-- **Background:** Near-black `#0a0a0a` with subtle radial gradients
-- **Accent:** Electric blue `#4F8EF7` as primary, neon purple `#7C3AED` as secondary accent
-- **Typography:** Syne (headings, bold/expressive) + DM Sans (body) via Google Fonts
-- **Surfaces:** Glass cards (white/5 bg, white/10 border, backdrop-blur-xl)
-- **Effects:** Soft accent glows, gradient text on key headlines, grain/noise overlay
-- All tokens added to `index.css` + `tailwind.config.ts` (HSL based)
+### 1. Contact.tsx (lines 9-14)
 
-## Sections (single page, smooth-scroll IDs)
+Update the `contacts` array:
 
-1. **Loading Screen** — Initial fade-out overlay with animated "AJ" monogram and progress bar
-2. **Navbar** — Sticky, glass blur, logo "AJ" left, links right (Home/About/Skills/Projects/Contact), hides on scroll-down / shows on scroll-up, mobile slide-in drawer (Sheet)
-3. **Hero** — Spotlight cursor glow, animated grid + aurora gradient bg, big headline "Hi, I'm Alex Johnson", typed cycling roles, one-line bio, CTAs ("View My Work" / "Download Resume"), abstract animated 3D-feel orb on the right (CSS gradient blobs + float)
-4. **About** — Split layout: glowing-ring profile image left, bio right, 3 stat cards below (2+ Years, 20+ Projects, 10+ Clients) with Lucide icons
-5. **Skills** — "Tech Stack & Skills" with 3 categories (Frontend / Backend / Tools & DevOps), each tech as a glowing glass pill with icon and hover lift+glow
-6. **Projects** — 3 featured project cards (thumbnail, title, description, tech tags, Live Demo + GitHub buttons), hover lift with accent glow shadow, "View All Projects" CTA
-7. **Testimonials** — 3 glass quote cards in responsive grid with avatar, name, role
-8. **Contact** — Split: contact info with icons (Email, LinkedIn, GitHub, Twitter) left, glass contact form (Name/Email/Message + Send) right with toast feedback
-9. **Footer** — Centered name, copyright, social icon links
+- **GitHub**: Change `href: "#"` to `href: "https://github.com/visucs"` and update value display
+- **LinkedIn**: Change `href: "#"` to `href: "https://www.linkedin.com/in/vishal-kumar-123b09276/"` and update value display  
+- **Twitter/X**: Change `href: "#"` to `href: "https://x.com/visu9294"` and update value to `@visu9294`
 
-## Animations
-- Framer Motion scroll-triggered fade/slide-up on every section
-- Hover lift + glow on cards & buttons
-- Mouse-follow spotlight in hero
-- Typed text effect (custom hook, no extra dep)
-- Navbar auto hide/show on scroll direction
-- Initial loading screen animation
+### 2. Footer.tsx (lines 3-8)
 
-## Component Structure
-```
-src/
-  components/
-    LoadingScreen.tsx
-    Navbar.tsx
-    SpotlightCursor.tsx
-    sections/
-      Hero.tsx
-      About.tsx
-      Skills.tsx
-      Projects.tsx
-      Testimonials.tsx
-      Contact.tsx
-      Footer.tsx
-    ui/ (existing shadcn)
-  hooks/
-    useTypedText.ts
-    useScrollDirection.ts
-  pages/Index.tsx  (composes all sections)
-```
+Update the `socials` array with the same URLs:
 
-## Tech & Dependencies
-- React + Vite + TypeScript (existing)
-- TailwindCSS with extended dark tokens (existing)
-- **framer-motion** (add)
-- **lucide-react** (existing)
-- shadcn components reused: Button, Input, Textarea, Sheet (mobile nav), Sonner (toasts)
-- Google Fonts via `<link>` in `index.html`
-- Placeholder project images from Unsplash
+- **GitHub**: `href: "https://github.com/visucs"`
+- **LinkedIn**: `href: "https://www.linkedin.com/in/vishal-kumar-123b09276/"`
+- **Twitter/X**: `href: "https://x.com/visu9294"`
 
-## Responsiveness
-- Mobile-first; breakpoints at md/lg
-- Hamburger Sheet drawer on mobile
-- Grids collapse to single column; hero stacks; about splits to single column
+## Technical Details
 
-## Content
-Dummy data for Alex Johnson — Full Stack Developer. Resume button links to `#` placeholder. Form is non-functional (toast confirmation only) — backend can be added later.
+- Both files use Lucide React icons (Github, Linkedin, Twitter)
+- URLs will open in new tabs (standard behavior for external links)
+- No additional dependencies needed
+
+&nbsp;
+
+and aslo the contact page sending massege for my  email address setup this also 
