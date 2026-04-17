@@ -1,9 +1,9 @@
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 
 const socials = [
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Github, href: "https://github.com/visucs", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/vishal-kumar-123b09276/", label: "LinkedIn" },
+  { icon: Twitter, href: "https://x.com/visu9294", label: "X (Twitter)" },
   { icon: Mail, href: "mailto:alex@example.com", label: "Email" },
 ];
 
