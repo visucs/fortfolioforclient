@@ -1,16 +1,24 @@
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Send, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 
+// Custom X (Twitter) icon component
+const XIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+
 const contacts = [
   { icon: Mail, label: "Email", value: "krvisuji92@gmail.com", href: "mailto:krvisuji92@gmail.com" },
   { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/vishal-kumar-123b09276", href: "https://www.linkedin.com/in/vishal-kumar-123b09276/" },
   { icon: Github, label: "GitHub", value: "github.com/visucs", href: "https://github.com/visucs" },
-  { icon: Twitter, label: "X (Twitter)", value: "@visu9294", href: "https://x.com/visu9294" },
+  { icon: XIcon, label: "X", value: "@visu9294", href: "https://x.com/visu9294" },
 ];
 
 const Contact = () => {
