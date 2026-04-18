@@ -42,7 +42,7 @@ const About = () => {
             <div className="absolute inset-0 rounded-full border border-primary/40 glow-ring" />
             <div className="absolute inset-3 overflow-hidden rounded-full glass-strong">
               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/30 via-secondary/20 to-background">
-                <span className="font-display text-8xl font-bold text-gradient-primary">AJ</span>
+                <span className="font-display text-8xl font-bold text-gradient-primary">VK</span>
               </div>
             </div>
             {/* Floating tag */}
