@@ -48,7 +48,7 @@ const TECHS: TechItem[] = [
   { Icon: SiMongodb, color: "#47A248", label: "MongoDB" },
   { Icon: SiDocker, color: "#2496ED", label: "Docker" },
   { Icon: SiKubernetes, color: "#326CE5", label: "Kubernetes" },
-  { Icon: SiAmazonwebservices, color: "#FF9900", label: "AWS" },
+  { Icon: FaAws, color: "#FF9900", label: "AWS" },
   { Icon: SiGooglecloud, color: "#4285F4", label: "GCP" },
   { Icon: SiVercel, color: "#FFFFFF", label: "Vercel" },
   { Icon: SiNextdotjs, color: "#FFFFFF", label: "Next.js" },
