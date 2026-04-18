@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 
 const contacts = [
-  { icon: Mail, label: "Email", value: "alex@example.com", href: "mailto:alex@example.com" },
+  { icon: Mail, label: "Email", value: "krvisuji92@gmail.com", href: "mailto:krvisuji92@gmail.com" },
   { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/vishal-kumar-123b09276", href: "https://www.linkedin.com/in/vishal-kumar-123b09276/" },
   { icon: Github, label: "GitHub", value: "github.com/visucs", href: "https://github.com/visucs" },
   { icon: Twitter, label: "X (Twitter)", value: "@visu9294", href: "https://x.com/visu9294" },
@@ -58,6 +58,8 @@ const Contact = () => {
               <a
                 key={c.label}
                 href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="group flex items-center gap-4 rounded-2xl glass-strong p-5 transition-smooth hover:shadow-card-hover"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10 transition-colors group-hover:bg-primary/15 group-hover:ring-primary/40">

@@ -4,7 +4,7 @@ const socials = [
   { icon: Github, href: "https://github.com/visucs", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/vishal-kumar-123b09276/", label: "LinkedIn" },
   { icon: Twitter, href: "https://x.com/visu9294", label: "X (Twitter)" },
-  { icon: Mail, href: "mailto:alex@example.com", label: "Email" },
+  { icon: Mail, href: "mailto:krvisuji92@gmail.com", label: "Email" },
 ];
 
 const Footer = () => {
@@ -26,6 +26,8 @@ const Footer = () => {
               <a
                 href={s.href}
                 aria-label={s.label}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-muted-foreground transition-smooth hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
               >
                 <s.icon className="h-4 w-4" />
