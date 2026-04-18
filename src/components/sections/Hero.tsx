@@ -40,7 +40,7 @@ const Hero = () => {
           </motion.div>
 
           <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-6xl md:text-7xl">
-            Hi, I'm <span className="text-gradient">Alex Johnson</span>
+            Hi, I'm <span className="text-gradient">Vishal Kumar</span>
           </h1>
 
           <div className="mt-5 flex h-10 items-center text-2xl font-medium text-muted-foreground sm:text-3xl">

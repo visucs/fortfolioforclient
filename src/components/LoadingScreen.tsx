@@ -26,7 +26,7 @@ const LoadingScreen = () => {
           >
             <div className="absolute inset-0 -m-6 rounded-full bg-gradient-primary opacity-40 blur-2xl animate-pulse-glow" />
             <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl glass-strong shadow-glow">
-              <span className="font-display text-3xl font-bold text-gradient-primary">AJ</span>
+              <span className="font-display text-3xl font-bold text-gradient-primary">VK</span>
             </div>
           </motion.div>
 
