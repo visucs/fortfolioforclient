@@ -134,16 +134,6 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center">
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex h-10 w-6 items-start justify-center rounded-full border border-white/15 p-1.5"
-        >
-          <span className="block h-2 w-1 rounded-full bg-primary" />
-        </motion.div>
-      </div>
     </section>
   );
 };
