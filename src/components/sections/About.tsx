@@ -64,7 +64,7 @@ const About = () => {
             variants={fadeUp}
           >
             <h3 className="font-display text-2xl font-semibold sm:text-3xl">
-              Hey — I'm Alex, a full-stack developer based on the web.
+              Hey — I'm Vishal Kumar, a full-stack developer based on the web.
             </h3>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               I specialise in building performant, beautifully animated products end-to-end. From shaping
