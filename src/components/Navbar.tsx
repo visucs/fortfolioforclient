@@ -51,11 +51,11 @@ const Navbar = () => {
         >
           <a href="#home" className="group flex items-center gap-2">
             <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary font-display text-sm font-bold text-primary-foreground shadow-glow">
-              AJ
+              VK
               <span className="absolute inset-0 rounded-xl bg-gradient-primary opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-70" />
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">
-              Alex<span className="text-primary">.</span>
+              Vishal<span className="text-primary">.</span>
             </span>
           </a>
 

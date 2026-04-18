@@ -13,10 +13,10 @@ const Footer = () => {
       <div className="container flex flex-col items-center gap-6 text-center">
         <a href="#home" className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary font-display text-sm font-bold text-primary-foreground shadow-glow">
-            AJ
+            VK
           </span>
           <span className="font-display text-lg font-semibold">
-            Alex Johnson<span className="text-primary">.</span>
+            Vishal Kumar<span className="text-primary">.</span>
           </span>
         </a>
 
@@ -35,7 +35,7 @@ const Footer = () => {
         </ul>
 
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Alex Johnson. Crafted with care.
+          © {new Date().getFullYear()} Vishal Kumar. Crafted with care.
         </p>
       </div>
     </footer>
