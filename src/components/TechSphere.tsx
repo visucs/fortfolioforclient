@@ -9,7 +9,6 @@ import {
   SiMongodb,
   SiDocker,
   SiKubernetes,
-  SiAmazonwebservices,
   SiGooglecloud,
   SiVercel,
   SiNextdotjs,
@@ -31,6 +30,7 @@ import {
   SiNetlify,
   SiExpress,
 } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 type TechItem = {
   Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
