@@ -4,6 +4,7 @@ import { ArrowRight, Download, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTypedText } from "@/hooks/useTypedText";
 import SpotlightCursor from "@/components/SpotlightCursor";
+import TechSphere from "@/components/TechSphere";
 
 const Hero = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -95,42 +96,17 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Abstract animated orb */}
+        {/* Interactive draggable tech sphere */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="relative mx-auto hidden aspect-square w-full max-w-md lg:block"
+          className="relative mx-auto hidden w-full max-w-md lg:block"
         >
-          <div className="absolute inset-0 animate-float">
-            <div className="absolute inset-8 rounded-full bg-gradient-primary opacity-30 blur-3xl animate-pulse-glow" />
-            <div className="absolute inset-16 rounded-full border border-white/10 glass-strong" />
-            <div className="absolute inset-24 rounded-full border border-primary/30 glow-ring" />
-            <div className="absolute inset-32 rounded-full bg-gradient-primary opacity-80 shadow-glow-strong" />
-          </div>
-
-          {/* Floating chips */}
-          <motion.div
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-2 top-10 glass-strong rounded-2xl px-4 py-2 text-sm font-medium shadow-card"
-          >
-            <span className="text-primary">{"<"}</span> React <span className="text-primary">{"/>"}</span>
-          </motion.div>
-          <motion.div
-            animate={{ y: [0, 14, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="absolute right-0 top-1/3 glass-strong rounded-2xl px-4 py-2 text-sm font-medium shadow-card"
-          >
-            Node.js
-          </motion.div>
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute bottom-12 left-6 glass-strong rounded-2xl px-4 py-2 text-sm font-medium shadow-card"
-          >
-            TypeScript
-          </motion.div>
+          <TechSphere size={460} />
+          <p className="mt-4 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">
+            Drag to explore my stack
+          </p>
         </motion.div>
       </div>
 
