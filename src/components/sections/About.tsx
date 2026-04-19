@@ -1,10 +1,11 @@
 import { motion, type Variants } from "framer-motion";
-import { Briefcase, Rocket, Users } from "lucide-react";
+import { GraduationCap, Rocket, GitPullRequest } from "lucide-react";
+import profileImg from "@/assets/vishal-profile.jpg";
 
 const stats = [
-  { icon: Briefcase, label: "Years Experience", value: "2+" },
+  { icon: GraduationCap, label: "Experience", value: "Fresher" },
   { icon: Rocket, label: "Projects Built", value: "20+" },
-  { icon: Users, label: "Happy Clients", value: "10+" },
+  { icon: GitPullRequest, label: "Contributions", value: "10+" },
 ];
 
 const fadeUp: Variants = {
@@ -41,9 +42,12 @@ const About = () => {
             <div className="absolute -inset-6 rounded-full bg-gradient-primary opacity-30 blur-3xl animate-pulse-glow" />
             <div className="absolute inset-0 rounded-full border border-primary/40 glow-ring" />
             <div className="absolute inset-3 overflow-hidden rounded-full glass-strong">
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/30 via-secondary/20 to-background">
-                <span className="font-display text-8xl font-bold text-gradient-primary">VK</span>
-              </div>
+              <img
+                src={profileImg}
+                alt="Vishal Kumar — full-stack developer portrait"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
             </div>
             {/* Floating tag */}
             <motion.div
