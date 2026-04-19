@@ -1,5 +1,6 @@
-import { motion, type Variants } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
 import { GraduationCap, Rocket, GitPullRequest } from "lucide-react";
+import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import profileImg from "@/assets/vishal-profile.jpg";
 
 const stats = [
@@ -14,6 +15,29 @@ const fadeUp: Variants = {
 };
 
 const About = () => {
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 150, damping: 18, mass: 0.4 });
+  const sy = useSpring(py, { stiffness: 150, damping: 18, mass: 0.4 });
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-12, 12]);
+  const rotateX = useTransform(sy, [-0.5, 0.5], [10, -10]);
+  const imgX = useTransform(sx, [-0.5, 0.5], [-12, 12]);
+  const imgY = useTransform(sy, [-0.5, 0.5], [-12, 12]);
+
+  const handleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    px.set((e.clientX - rect.left) / rect.width - 0.5);
+    py.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
   return (
     <section id="about" className="relative py-28 md:py-36">
       <div className="container">
@@ -31,21 +55,26 @@ const About = () => {
         </motion.div>
 
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          {/* Profile image with glowing ring */}
+          {/* Profile image with glowing ring + parallax tilt */}
           <motion.div
+            ref={tiltRef}
+            onPointerMove={handleMove}
+            onPointerLeave={handleLeave}
             initial={{ opacity: 0, scale: 0.92 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto aspect-square w-full max-w-md"
+            style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }}
+            className="relative mx-auto aspect-square w-full max-w-md will-change-transform"
           >
             <div className="absolute -inset-6 rounded-full bg-gradient-primary opacity-30 blur-3xl animate-pulse-glow" />
             <div className="absolute inset-0 rounded-full border border-primary/40 glow-ring" />
             <div className="absolute inset-3 overflow-hidden rounded-full glass-strong">
-              <img
+              <motion.img
                 src={profileImg}
                 alt="Vishal Kumar — full-stack developer portrait"
                 className="h-full w-full object-cover"
+                style={{ x: imgX, y: imgY, scale: 1.08 }}
                 loading="lazy"
               />
             </div>
@@ -53,6 +82,7 @@ const About = () => {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ transform: "translateZ(40px)" }}
               className="absolute bottom-6 -right-2 glass-strong rounded-full px-4 py-2 text-xs font-medium shadow-card"
             >
               <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary shadow-glow" />
