@@ -25,17 +25,37 @@ const About = () => {
   const imgX = useTransform(sx, [-0.5, 0.5], [-12, 12]);
   const imgY = useTransform(sy, [-0.5, 0.5], [-12, 12]);
 
+  // Specular highlight — raw cursor position (in %) for snappy tracking
+  const hx = useMotionValue(50);
+  const hy = useMotionValue(50);
+  const hxs = useSpring(hx, { stiffness: 220, damping: 22, mass: 0.3 });
+  const hys = useSpring(hy, { stiffness: 220, damping: 22, mass: 0.3 });
+  const glareOpacity = useMotionValue(0);
+  const glareOpacitySpring = useSpring(glareOpacity, { stiffness: 180, damping: 22 });
+  const glareBackground = useTransform(
+    [hxs, hys] as const,
+    ([x, y]) =>
+      `radial-gradient(circle at ${x}% ${y}%, hsl(var(--primary) / 0.55) 0%, hsl(var(--primary) / 0.18) 22%, transparent 55%)`
+  );
+  const glareScreenOpacity = useTransform(glareOpacitySpring, (v) => v * 0.45);
+
   const handleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = tiltRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    px.set((e.clientX - rect.left) / rect.width - 0.5);
-    py.set((e.clientY - rect.top) / rect.height - 0.5);
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    px.set(nx - 0.5);
+    py.set(ny - 0.5);
+    hx.set(nx * 100);
+    hy.set(ny * 100);
+    glareOpacity.set(1);
   };
 
   const handleLeave = () => {
     px.set(0);
     py.set(0);
+    glareOpacity.set(0);
   };
 
   return (
@@ -76,6 +96,18 @@ const About = () => {
                 className="h-full w-full object-cover"
                 style={{ x: imgX, y: imgY, scale: 1.08 }}
                 loading="lazy"
+              />
+              {/* Specular highlight overlay — soft warm glow */}
+              <motion.div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+                style={{ background: glareBackground, opacity: glareOpacitySpring }}
+              />
+              {/* Brighter screen-blend pass for the actual specular hotspot */}
+              <motion.div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 mix-blend-screen"
+                style={{ background: glareBackground, opacity: glareScreenOpacity }}
               />
             </div>
             {/* Floating tag */}
