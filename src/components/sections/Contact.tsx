@@ -35,8 +35,8 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative py-28 md:py-36">
-      <div className="container">
+    <section id="contact" className="relative py-20 sm:py-28 md:py-36">
+      <div className="container px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -45,7 +45,7 @@ const Contact = () => {
           className="mb-14 max-w-2xl"
         >
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">Contact</p>
-          <h2 className="font-display text-4xl font-bold sm:text-5xl">
+          <h2 className="font-display text-3xl font-bold xs:text-4xl sm:text-5xl">
             Let's work <span className="text-gradient">together</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -68,14 +68,14 @@ const Contact = () => {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-4 rounded-2xl glass-strong p-5 transition-smooth hover:shadow-card-hover"
+                className="group flex items-center gap-3 rounded-2xl glass-strong p-3 sm:gap-4 sm:p-5 transition-smooth hover:shadow-card-hover"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10 transition-colors group-hover:bg-primary/15 group-hover:ring-primary/40">
-                  <c.icon className="h-5 w-5 text-primary" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10 transition-colors group-hover:bg-primary/15 group-hover:ring-primary/40 sm:h-12 sm:w-12">
+                  <c.icon className="h-4 w-4 text-primary sm:h-5 sm:w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs uppercase tracking-wider text-muted-foreground">{c.label}</div>
-                  <div className="truncate text-sm font-medium">{c.value}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs">{c.label}</div>
+                  <div className="truncate text-xs font-medium sm:text-sm">{c.value}</div>
                 </div>
               </a>
             ))}
@@ -88,7 +88,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-2xl glass-strong p-6 sm:p-8"
+            className="relative rounded-2xl glass-strong p-4 sm:p-6 md:p-8"
           >
             <div className="absolute -inset-px -z-10 rounded-2xl bg-gradient-primary opacity-20 blur-2xl" />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -135,7 +135,7 @@ const Contact = () => {
               type="submit"
               size="lg"
               disabled={loading}
-              className="group mt-6 w-full rounded-xl bg-gradient-primary text-primary-foreground shadow-glow transition-smooth hover:shadow-glow-strong sm:w-auto"
+              className="group mt-6 w-full rounded-xl bg-gradient-primary text-primary-foreground shadow-glow transition-smooth hover:shadow-glow-strong"
             >
               {loading ? "Sending..." : "Send Message"}
               <Send className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
