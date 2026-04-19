@@ -80,8 +80,8 @@ const Hero = () => {
 
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-muted-foreground">
             <div>
-              <div className="font-display text-2xl font-bold text-foreground">2+</div>
-              <div className="text-xs uppercase tracking-wider">Years</div>
+              <div className="font-display text-2xl font-bold text-foreground">Fresher</div>
+              <div className="text-xs uppercase tracking-wider">Experience</div>
             </div>
             <div className="h-8 w-px bg-border" />
             <div>
@@ -91,7 +91,7 @@ const Hero = () => {
             <div className="h-8 w-px bg-border" />
             <div>
               <div className="font-display text-2xl font-bold text-foreground">10+</div>
-              <div className="text-xs uppercase tracking-wider">Clients</div>
+              <div className="text-xs uppercase tracking-wider">Contributions</div>
             </div>
           </div>
         </motion.div>
