@@ -4,6 +4,16 @@ import { Button } from "@/components/ui/button";
 
 const projects = [
   {
+    title: "StudyNotion",
+    description:
+      "A full-stack ed-tech platform where students can enroll in coding courses, track progress, and instructors can create & sell content — built with MERN stack and Razorpay payments.",
+    tech: ["React", "Node.js", "MongoDB", "Express", "Razorpay", "Cloudinary"],
+    image:
+      "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80",
+    live: "https://studynotion-one-kappa.vercel.app/",
+    github: "https://github.com/visucs/studynotion",
+  },
+  {
     title: "Nimbus Analytics",
     description:
       "A real-time analytics dashboard with custom charting, multi-tenant auth, and a streaming data pipeline.",
@@ -60,7 +70,7 @@ const Projects = () => {
           </Button>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <motion.article
               key={p.title}

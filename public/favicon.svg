@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="25%" style="stop-color:#06b6d4"/>
+      <stop offset="60%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer gradient ring -->
+  <circle cx="50" cy="50" r="48" fill="url(#ring)"/>
+  <!-- Dark background circle -->
+  <circle cx="50" cy="50" r="42" fill="#0f0f13"/>
+  <!-- Letter C -->
+  <text x="22" y="62" font-family="Arial Black, sans-serif" font-size="52" font-weight="900" fill="white">C</text>
+  <!-- Dot of i -->
+  <circle cx="68" cy="44" r="5" fill="url(#dot)"/>
+  <!-- Bar of i -->
+  <rect x="64" y="52" width="8" height="14" rx="2" fill="url(#bar)"/>
+</svg>
