@@ -130,16 +130,16 @@ const About = () => {
             variants={fadeUp}
           >
             <h3 className="font-display text-2xl font-semibold sm:text-3xl">
-              Hey — I'm Vishal Kumar, a full-stack developer based on the web.
+              I'm Vishal Kumar — a full-stack developer who loves turning ideas into real products.
             </h3>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I specialise in building performant, beautifully animated products end-to-end. From shaping
-              ideas with founders to shipping production-grade React frontends and Node.js APIs, I care
-              about the details that make software feel inevitable.
+              I work across the full stack — React, Next.js, Node.js, MongoDB — and I'm studying Computer
+              Science with an AI specialisation. I care about writing clean code, building fast interfaces,
+              and creating software that actually solves problems.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              When I'm not coding, you'll find me exploring design systems, contributing to open source,
-              and chasing that perfect cup of coffee.
+              My goal is to build startups and products that make a real difference. I'm always learning,
+              always building, and always looking for the next problem worth solving.
             </p>
           </motion.div>
         </div>
